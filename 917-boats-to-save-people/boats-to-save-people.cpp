@@ -1,0 +1,20 @@
+class Solution {
+public:
+    int numRescueBoats(vector<int>& arr, int limit) {
+        sort(arr.begin(),arr.end());
+        int n=arr.size();
+        int i=0,j=n-1,boats=0;
+        while(i<=j){
+            if(arr[i]+arr[j]<=limit){
+                boats++;
+                i++;
+                j--;
+            }
+            else{
+                boats++;
+                j--;
+            }
+        }
+        return boats;
+    }
+};
