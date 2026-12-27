@@ -1,0 +1,28 @@
+class Solution {
+public:
+    bool canPlaceFlowers(vector<int>& arr, int n) {
+        int s = arr.size();
+        if(n==0)return true;
+        if(s==1){
+            if(arr[0]==0)n--;
+            return(n==0);
+        }
+        if(arr[0]==0 && arr[1]==0){
+            arr[0]=1;
+            n--;
+        }
+        if(arr[s-2]==0 && arr[s-1]==0){
+            arr[s-1]=1;
+            n--;
+        }
+
+        for(int i=1;i<s-1;i++){
+            if(arr[i]==0 && arr[i-1]==0 && arr[i+1]==0){
+                arr[i]=1;
+                n--;
+
+            }
+        }
+        return (n<=0);
+    }
+};
